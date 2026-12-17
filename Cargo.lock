@@ -243,13 +243,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "pet"
-version = "0.1.0"
-dependencies = [
- "embedded-graphics",
-]
-
-[[package]]
 name = "png"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -328,7 +321,7 @@ version = "0.1.0"
 dependencies = [
  "embedded-graphics",
  "embedded-graphics-simulator",
- "pet",
+ "tofu",
 ]
 
 [[package]]
@@ -352,6 +345,13 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "tofu"
+version = "0.1.0"
+dependencies = [
+ "embedded-graphics",
 ]
 
 [[package]]

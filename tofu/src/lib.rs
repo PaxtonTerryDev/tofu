@@ -12,6 +12,30 @@ pub enum PetState {
 #[derive(Default)]
 pub struct Pet {
     pub current_state: PetState,
+    pub eye_cfg: EyeCfg
+}
+
+#[derive(Clone, Copy)]
+pub struct Color(u8, u8, u8);
+
+pub struct EyeCfg {
+    pub iris_color: Color,
+    pub pupil_color: Color,
+}
+
+impl Default for EyeCfg {
+    fn default() -> Self {
+        Self {
+            iris_color: Color(56, 91, 106),
+            pupil_color: Color(219, 219, 207)
+        }
+    }
+}
+
+impl Into<Rgb565> for Color {
+    fn into(self) -> Rgb565 {
+        Rgb565::new(self.0, self.1, self.2)
+    }
 }
 
 impl Pet {
@@ -21,11 +45,11 @@ impl Pet {
     {
         let tbb = target.bounding_box();
         
-        let diameter = tbb.size.width / 3 as u32;
+        let iris_diameter = tbb.size.width / 3 as u32;
 
         target.clear(Rgb565::BLACK)?;
-        Circle::with_center(tbb.center(), diameter)
-        .into_styled(PrimitiveStyle::with_fill(Rgb565::new(183, 242, 100)))
+        Circle::with_center(tbb.center(), iris_diameter)
+        .into_styled(PrimitiveStyle::with_fill(self.eye_cfg.iris_color.into()))
         .draw(target)?;
 
         Ok(())

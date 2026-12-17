@@ -3,7 +3,7 @@ use embedded_graphics_simulator::{BinaryColorTheme, OutputSettingsBuilder, Simul
 
 fn main() -> Result<(), core::convert::Infallible> {
     let mut display = SimulatorDisplay::<Rgb565>::new(Size::new(448, 368));
-    let p = pet::Pet::default();
+    let p = tofu::Pet::default();
     p.draw(&mut display);
     let output_settings = OutputSettingsBuilder::new()
         .build();
