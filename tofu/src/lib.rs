@@ -1,6 +1,6 @@
 #![no_std]
 use embedded_graphics::{
-    geometry::AnchorX, pixelcolor::Rgb565, prelude::*, primitives::{Circle, PrimitiveStyle},
+    geometry::AnchorX, pixelcolor::Rgb565, prelude::*,
 };
 
 use crate::states::State;
@@ -23,21 +23,19 @@ impl Tofu {
 
         let state = self.derive_state();
         let eye = state.eye();
-        let left = tbb.resized_width(tbb.size.width / 2, AnchorX::Left);
-        let right = tbb.resized_width(tbb.size.width / 2, AnchorX::Right);
 
-        Circle::with_center(left.center(), diameter)
-            .into_styled(PrimitiveStyle::with_fill(eye.color))
-            .draw(target)?;
+        // define the left and right bounding boxes
+        let left_bb = tbb.resized_width(tbb.size.width / 2, AnchorX::Left);
+        let right_bb = tbb.resized_width(tbb.size.width / 2, AnchorX::Right);
 
-        Circle::with_center(right.center(), diameter)
-            .into_styled(PrimitiveStyle::with_fill(eye.color))
-            .draw(target)?;
+        eye.draw(target, left_bb, diameter)?;
+        eye.draw(target, right_bb, diameter)?;
 
         Ok(())
     }
 
     fn derive_state(&self) -> impl State {
+        // Stub 
         states::Idle {}
     }
 }
