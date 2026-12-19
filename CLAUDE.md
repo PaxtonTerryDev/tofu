@@ -10,6 +10,12 @@ This is a learning project: the user's first embedded project, with the goal of 
 
 A small Tamagotchi-style pet, drawn as a pair of robot eyes, that reacts to external events.
 
+### Layout
+
+- `tofu/`: `no_std` library with the shared drawing code.
+- `sim/`: desktop simulator for `tofu`, built for the host.
+- `firmware/`: ESP32-S3 binary. Excluded from the root workspace; run its cargo commands from `firmware/`.
+
 ## Target Hardware
 
 Going to be building for the following waveshare device - [ESP32-S3-Touch-AMOLED-1.8](https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.8).
@@ -17,12 +23,12 @@ Going to be building for the following waveshare device - [ESP32-S3-Touch-AMOLED
 ## Project-specific notes
 
 - Target chip: `esp32s3` (Xtensa, `esp` toolchain; `source ~/export-esp.sh` before building); keep dependencies, HAL features, and examples compatible with this chip.
-- Check the `generator parameters:` comments in `src/bin/main.rs` before changing code that depends on selected generation options.
+- Check the `generator parameters:` comments in `firmware/src/bin/main.rs` before changing code that depends on selected generation options.
 - This is a `#![no_std]` / `#![no_main]` project. Avoid `std`; use `core` and embedded-friendly crates.
 - `alloc` is not enabled. Avoid heap-backed types such as `Vec`, `String`, `Box`, and boxed futures unless you add and initialize an allocator.
-- `.cargo/config.toml` contains the generated target, runner, build flags, and `[env]` defaults. Espressif crates expose additional configuration through environment variables; use `esp-config` to inspect/set those options. The linked "Additional configuration" sections for the enabled Espressif crates document crate-specific variables; keep project-specific defaults in `[env]` instead of hard-coding them in source.
-- `cargo run` uses `probe-rs` as configured in `.cargo/config.toml`. This path is intended for RTT/defmt and debugging and requires a supported debug probe/JTAG connection, not a USB-UART-only serial adapter.
-- If flashing or debugging fails, check `probe-rs list`, probe permissions/udev rules, board wiring/JTAG support, and that the `--chip` in `.cargo/config.toml` matches the target.
+- `firmware/.cargo/config.toml` contains the generated target, runner, and build flags; it includes `firmware/.cargo/esp-config.toml`, which holds the `[env]` defaults. Espressif crates expose additional configuration through environment variables; use `esp-config` to inspect/set those options. The linked "Additional configuration" sections for the enabled Espressif crates document crate-specific variables; keep project-specific defaults in `[env]` in `firmware/.cargo/esp-config.toml` instead of hard-coding them in source.
+- `cargo run` (from `firmware/`) uses `probe-rs` as configured in `firmware/.cargo/config.toml`. This path is intended for RTT/defmt and debugging and requires a supported debug probe/JTAG connection, not a USB-UART-only serial adapter.
+- If flashing or debugging fails, check `probe-rs list`, probe permissions/udev rules, board wiring/JTAG support, and that the `--chip` in `firmware/.cargo/config.toml` matches the target.
 
 ## Useful references
 

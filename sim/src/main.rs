@@ -1,9 +1,9 @@
 use embedded_graphics::{pixelcolor::{Rgb565}, prelude::*};
-use embedded_graphics_simulator::{BinaryColorTheme, OutputSettingsBuilder, SimulatorDisplay, Window};
+use embedded_graphics_simulator::{OutputSettingsBuilder, SimulatorDisplay, Window};
 
 fn main() -> Result<(), core::convert::Infallible> {
     let mut display = SimulatorDisplay::<Rgb565>::new(Size::new(448, 368));
-    let p = tofu::Pet::default();
+    let p = tofu::Tofu::default();
     p.draw(&mut display);
     let output_settings = OutputSettingsBuilder::new()
         .build();

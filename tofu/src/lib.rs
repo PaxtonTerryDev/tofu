@@ -1,57 +1,43 @@
 #![no_std]
 use embedded_graphics::{
-    geometry::AnchorX, mono_font::{MonoTextStyle, ascii::FONT_6X9}, pixelcolor::{BinaryColor, Rgb565}, prelude::*, primitives::{Circle, Line, PrimitiveStyle, Rectangle, RoundedRectangle}, text::Text,
+    geometry::AnchorX, pixelcolor::Rgb565, prelude::*, primitives::{Circle, PrimitiveStyle},
 };
 
+use crate::states::State;
+
+pub mod eyes;
+pub mod states;
 #[derive(Default)]
-pub enum PetState {
-    #[default]
-    Idle,
-}
+pub struct Tofu {}
 
-#[derive(Default)]
-pub struct Pet {
-    pub current_state: PetState,
-    pub eye_cfg: EyeCfg
-}
-
-#[derive(Clone, Copy)]
-pub struct Color(u8, u8, u8);
-
-pub struct EyeCfg {
-    pub iris_color: Color,
-    pub pupil_color: Color,
-}
-
-impl Default for EyeCfg {
-    fn default() -> Self {
-        Self {
-            iris_color: Color(56, 91, 106),
-            pupil_color: Color(219, 219, 207)
-        }
-    }
-}
-
-impl Into<Rgb565> for Color {
-    fn into(self) -> Rgb565 {
-        Rgb565::new(self.0, self.1, self.2)
-    }
-}
-
-impl Pet {
+impl Tofu {
     pub fn draw<D>(&self, target: &mut D) -> Result<(), D::Error>
     where
         D: DrawTarget<Color = Rgb565>,
     {
         let tbb = target.bounding_box();
-        
-        let iris_diameter = tbb.size.width / 3 as u32;
+
+        let diameter = tbb.size.width / 3 as u32;
 
         target.clear(Rgb565::BLACK)?;
-        Circle::with_center(tbb.center(), iris_diameter)
-        .into_styled(PrimitiveStyle::with_fill(self.eye_cfg.iris_color.into()))
-        .draw(target)?;
+
+        let state = self.derive_state();
+        let eye = state.eye();
+        let left = tbb.resized_width(tbb.size.width / 2, AnchorX::Left);
+        let right = tbb.resized_width(tbb.size.width / 2, AnchorX::Right);
+
+        Circle::with_center(left.center(), diameter)
+            .into_styled(PrimitiveStyle::with_fill(eye.color))
+            .draw(target)?;
+
+        Circle::with_center(right.center(), diameter)
+            .into_styled(PrimitiveStyle::with_fill(eye.color))
+            .draw(target)?;
 
         Ok(())
+    }
+
+    fn derive_state(&self) -> impl State {
+        states::Idle {}
     }
 }
