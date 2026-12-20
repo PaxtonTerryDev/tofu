@@ -36,10 +36,6 @@ where
 
     fn draw(&mut self) -> Result<(), D::Error> {
         self.display.clear(Rgb565::BLACK)?;
-        let diameter = self.display.bounding_box().size.width / 3 as u32;
-        Circle::with_center(self.display.bounding_box().center(), diameter)
-            .into_styled(PrimitiveStyle::with_fill(Rgb565::BLUE))
-            .draw(self.display)?;
         Ok(())
     }
 }
