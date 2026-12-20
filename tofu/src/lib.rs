@@ -10,8 +10,8 @@ use embedded_graphics::{
 use crate::states::State;
 
 pub mod animation;
-pub mod eyes;
 pub mod states;
+
 pub struct Tofu<'a, D>
 where
     D: DrawTarget<Color = Rgb565>,
