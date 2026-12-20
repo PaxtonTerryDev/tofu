@@ -1,15 +1,18 @@
 use embedded_graphics::pixelcolor::{Rgb565, WebColors};
 
-use crate::eyes::Eye;
-
-pub trait State {
-    fn eye(&self) -> Eye;
+pub enum State {
+    Idle(Idle),
+    Happy(Happy),
+    Angry(Angry),
+    Sleepy(Sleepy),
+    WakingUp(WakingUp)
 }
+
+impl State {}
 
 pub struct Idle;
+pub struct Happy;
+pub struct Angry;
+pub struct Sleepy;
+pub struct WakingUp;
 
-impl State for Idle {
-    fn eye(&self) -> Eye {
-        Eye::new(Rgb565::CSS_CHARTREUSE)
-    }
-}
