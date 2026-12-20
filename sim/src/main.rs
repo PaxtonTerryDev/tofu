@@ -1,12 +1,10 @@
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
-use embedded_graphics::{
-    pixelcolor::{BinaryColor, Rgb565},
-    prelude::*,
-};
+use embedded_graphics::{pixelcolor::Rgb565, prelude::*};
 use embedded_graphics_simulator::{
     OutputSettingsBuilder, SimulatorDisplay, SimulatorEvent, Window,
 };
+use tofu::{Tofu, mood::Mood};
 
 fn main() -> Result<(), core::convert::Infallible> {
     // Setup simulator display target
@@ -14,7 +12,11 @@ fn main() -> Result<(), core::convert::Infallible> {
     let output_settings = OutputSettingsBuilder::new().build();
     let mut window = Window::new("Tofu Simulation", &output_settings);
 
-    let mut tofu = tofu::Tofu::new(&mut display);
+    let mut tofu = Tofu::new(
+        &mut display,
+        tofu::Mood::Neutral,
+        tofu::AnimationController::default(),
+    );
 
     let mut last_frame = Instant::now();
 
