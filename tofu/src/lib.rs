@@ -45,25 +45,22 @@ where
     }
 
     /// Processes state changes.  Requires delta (f32) frame time to be passed as an argument. In the simulator, this is with std::time.  On the chip, it's provided by the hardware clock
-    pub fn update(&mut self, _delta: f32) -> Result<(), D::Error> {
-        self.draw()?;
+    pub fn update(&mut self, delta: f32) -> Result<(), D::Error> {
+        self.draw(delta)?;
         Ok(())
     }
 
-    fn draw(&mut self) -> Result<(), D::Error> {
+    fn draw(&mut self, delta: f32) -> Result<(), D::Error> {
         self.display.clear(Rgb565::BLACK)?;
-
-        // // Check if there is a current animation, and if so draw it at the position relative to it's started frame time
-        // if let Some(animation) = self.animation_controller.current {
-        // } else {
-        //     // Draw default eye pose for mood
-
-        // }
-
-        // stub - will dynamically get pose later
-        let default_pose = EyePose::default();
-        self.draw_eye(self.half_bb(AnchorX::Left), default_pose)?;
-        self.draw_eye(self.half_bb(AnchorX::Right), default_pose)?;
+        let (left_pose, right_pose) = self.animation_controller.get_pose(delta);
+        self.draw_eye(
+            self.half_bb(AnchorX::Left),
+            left_pose
+        )?;
+        self.draw_eye(
+            self.half_bb(AnchorX::Right),
+            right_pose
+        )?;
         Ok(())
     }
 
