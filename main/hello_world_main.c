@@ -8,26 +8,44 @@
 #include "freertos/task.h"
 #include "sdkconfig.h"
 
+typedef enum
+{
+    WAKE
+} EventType;
+
+typedef struct
+{
+    EventType type;
+} Event;
+
 void app_main(void)
 {
-    printf("Hello world from ESP32-S3-Touch-AMOLED-1.8!\n");
+    TickType_t last_tick;
+    const TickType_t polling_frequency = 10;
 
-    esp_chip_info_t chip_info;
-    uint32_t flash_size = 0;
-    esp_chip_info(&chip_info);
+    last_tick = xTaskGetTickCount();
 
-    printf("This is %s with %d CPU core(s), ", CONFIG_IDF_TARGET, chip_info.cores);
-    printf("%s%s%s, ",
-           (chip_info.features & CHIP_FEATURE_WIFI_BGN) ? "Wi-Fi/" : "",
-           (chip_info.features & CHIP_FEATURE_BT) ? "BT" : "",
-           (chip_info.features & CHIP_FEATURE_BLE) ? "BLE" : "");
-    printf("silicon revision v%d.%d, ", chip_info.revision / 100, chip_info.revision % 100);
+    QueueHandle_t event_queue;
 
-    if (esp_flash_get_size(NULL, &flash_size) == ESP_OK) {
-        printf("%" PRIu32 "MB flash\n", flash_size / (1024U * 1024U));
-    } else {
-        printf("flash size unknown\n");
+    event_queue = xQueueCreate(10, sizeof(Event));
+
+    TickType_t xLastTick = xTaskGetTickCount();
+    const TickType_t xTargetPeriod = pdMS_TO_TICKS(16); // ~60 Hz
+
+    for (;;)
+    {
+        TickType_t xCurrentTick = xTaskGetTickCount();
+        TickType_t xDeltaTicks = xCurrentTick - xLastTick;
+        xLastTick = xCurrentTick;
+
+        // Convert ticks to milliseconds or seconds (float)
+        uint32_t ulDeltaMs = pdTICKS_TO_MS(xDeltaTicks); // Or: xDeltaTicks * portTICK_PERIOD_MS
+        float fDeltaSeconds = (float)xDeltaTicks / (float)configTICK_RATE_HZ;
+
+        char buffer[20];
+        // --- Your update logic here using fDeltaSeconds ---
+        snprintf(buffer, sizeof(buffer), "delta time: %f", fDeltaSeconds);
+        // Optional: maintain a fixed cadence without drift
+        vTaskDelayUntil(&xCurrentTick, xTargetPeriod);
     }
-
-    printf("Minimum free heap size: %" PRIu32 " bytes\n", esp_get_minimum_free_heap_size());
 }
