@@ -3,9 +3,7 @@ use embedded_graphics::{
     geometry::AnchorX,
     pixelcolor::Rgb565,
     prelude::*,
-    primitives::{
-        CornerRadii, CornerRadiiBuilder, PrimitiveStyleBuilder, Rectangle, RoundedRectangle,
-    },
+    primitives::{CornerRadiiBuilder, PrimitiveStyleBuilder, Rectangle, RoundedRectangle},
 };
 
 pub mod animation;
@@ -53,14 +51,8 @@ where
     fn draw(&mut self, delta: f32) -> Result<(), D::Error> {
         self.display.clear(Rgb565::BLACK)?;
         let (left_pose, right_pose) = self.animation_controller.get_pose(delta);
-        self.draw_eye(
-            self.half_bb(AnchorX::Left),
-            left_pose
-        )?;
-        self.draw_eye(
-            self.half_bb(AnchorX::Right),
-            right_pose
-        )?;
+        self.draw_eye(self.half_bb(AnchorX::Left), left_pose)?;
+        self.draw_eye(self.half_bb(AnchorX::Right), right_pose)?;
         Ok(())
     }
 

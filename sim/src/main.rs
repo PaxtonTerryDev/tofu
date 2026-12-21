@@ -4,7 +4,7 @@ use embedded_graphics::{pixelcolor::Rgb565, prelude::*};
 use embedded_graphics_simulator::{
     OutputSettingsBuilder, SimulatorDisplay, SimulatorEvent, Window,
 };
-use tofu::{Tofu, mood::Mood};
+use character::Tofu;
 
 fn main() -> Result<(), core::convert::Infallible> {
     // Setup simulator display target
